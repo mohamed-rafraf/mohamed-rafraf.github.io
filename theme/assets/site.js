@@ -32,7 +32,8 @@
   // ---------------------------------------------------------------- theme
   function setTheme(t) {
     root.dataset.theme = t;
-    try { localStorage.setItem("theme", t); } catch {}
+    // Own key: other pages on the same address may have stored a "theme" of their own.
+    try { localStorage.setItem("site-theme", t); } catch {}
     window.dispatchEvent(new Event("themechange"));
   }
   const flipTheme = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
