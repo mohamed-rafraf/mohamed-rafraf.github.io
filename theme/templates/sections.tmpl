@@ -1,0 +1,186 @@
+{{/* One template per section type. To add a type, define "section-<type>" here
+     or in a new .tmpl file; site.yaml can then use `type: <type>`. */}}
+
+{{define "section-stats"}}<section class="stats" id="{{.ID}}"{{if .Title}} aria-label="{{.Title}}"{{end}}>
+  <div class="wrap"><ul class="stat-grid reveal">
+    {{range .Items}}<li class="stat">
+      <p class="stat-num">{{icon .Icon}}<strong>{{.Prefix}}{{if number .Value}}<span data-count="{{.Value}}">{{.Value}}</span>{{else}}{{.Value}}{{end}}{{.Suffix}}</strong></p>
+      <p class="stat-label">{{.Label}}</p>
+    </li>{{end}}
+  </ul></div>
+</section>{{end}}
+
+{{define "section-cards"}}<section class="sec" id="{{.ID}}">
+  <div class="wrap">
+    {{template "head" .}}
+    <div class="cards">
+      {{range $i, $it := .Items}}{{$mid := printf "m-%s-%d" $.ID $i}}{{$more := or .Body .Bullets}}
+      <article class="card glow reveal" style="--d:{{$i}}">
+        <div class="card-art">
+          <div class="flow">{{if .Flow}}{{range $j, $f := .Flow}}{{if $j}}<i class="wire"></i>{{end}}<span class="node">{{iconOr $f $f}}</span>{{end}}{{else if .Icon}}<span class="node">{{iconOr .Icon .Title}}</span>{{end}}</div>
+        </div>
+        <div class="card-body">
+          {{if .Tag}}<p class="tag">{{.Tag}}</p>{{end}}
+          <h3>{{if $more}}<button type="button" class="card-hit" data-modal="{{$mid}}" aria-haspopup="dialog">{{.Title}}</button>{{else if .URL}}<a class="card-hit" href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3>
+          {{if .Summary}}<p>{{md .Summary}}</p>{{end}}
+          {{if or $more .URL}}<span class="card-arrow" aria-hidden="true">{{icon "ui:arrow-up-right"}}</span>{{end}}
+        </div>
+      </article>
+      {{if $more}}<dialog class="modal" id="{{$mid}}" aria-labelledby="{{$mid}}-t">
+        <form method="dialog"><button class="icon-btn modal-x" aria-label="Close">{{icon "ui:x"}}</button></form>
+        {{if .Tag}}<p class="tag">{{.Tag}}</p>{{end}}
+        <h3 id="{{$mid}}-t">{{.Title}}</h3>
+        {{if .Period}}<p class="modal-meta">{{.Period}}{{if .Org}} · {{.Org}}{{end}}</p>{{else if .Org}}<p class="modal-meta">{{.Org}}</p>{{end}}
+        {{range .Body}}<p>{{md .}}</p>{{end}}
+        {{if .Bullets}}<ul class="bullets">{{range .Bullets}}<li>{{md .}}</li>{{end}}</ul>{{end}}
+        {{if .Stack}}<div class="chips">{{range .Stack}}{{template "chip" .}}{{end}}</div>{{end}}
+        {{if .Links}}<p class="modal-links">{{range .Links}}{{template "tlink" .}}{{end}}</p>{{end}}
+      </dialog>{{end}}
+      {{end}}
+    </div>
+  </div>
+</section>{{end}}
+
+{{define "section-repos"}}<section class="sec" id="{{.ID}}">
+  <div class="wrap">
+    {{template "head" .}}
+    <div class="repos">
+      {{range $i, $it := .Items}}
+      <a class="repo glow reveal" style="--d:{{$i}}" href="{{if .URL}}{{.URL}}{{else}}https://github.com/{{.Repo}}{{end}}" target="_blank" rel="noopener">
+        <p class="repo-top"><span class="repo-path">{{icon "github"}}{{.Repo}}</span>{{template "badge" .Status}}</p>
+        <h3>{{if .Title}}{{.Title}}{{else}}{{.Repo}}{{end}}<span class="card-arrow" aria-hidden="true">{{icon "ui:arrow-up-right"}}</span></h3>
+        {{if .Summary}}<p class="repo-sum">{{md .Summary}}</p>{{end}}
+        {{if .Stack}}<div class="chips">{{range .Stack}}<span class="chip">{{icon (chipIcon .)}}{{.Name}}</span>{{end}}</div>{{end}}
+        <p class="repo-foot">
+          {{if .Role}}<span>{{.Role}}</span>{{end}}
+          {{if .Period}}<span>{{.Period}}</span>{{end}}
+          {{if and $.GitHubStars .Repo}}<span class="stars" data-stars="{{.Repo}}" data-min="{{$.HideStarsBelow}}" hidden>{{icon "ui:star"}}<b></b></span>{{end}}
+        </p>
+      </a>
+      {{end}}
+    </div>
+  </div>
+</section>{{end}}
+
+{{define "section-skills"}}<section class="sec" id="{{.ID}}">
+  <div class="wrap">
+    {{template "head" .}}
+    {{if eq .Layout "tabs"}}
+    <div class="tabs reveal" data-tabs>
+      <div class="tablist" role="tablist" aria-label="{{.Title}}">
+        {{range $i, $g := .Groups}}<button type="button" role="tab" id="t-{{$.ID}}-{{$i}}" aria-controls="p-{{$.ID}}-{{$i}}" aria-selected="{{if $i}}false{{else}}true{{end}}"{{if $i}} tabindex="-1"{{end}}>{{icon .Icon}}{{.Title}}</button>{{end}}
+      </div>
+      {{range $i, $g := .Groups}}<div class="tabpanel" role="tabpanel" id="p-{{$.ID}}-{{$i}}" aria-labelledby="t-{{$.ID}}-{{$i}}"{{if $i}} hidden{{end}}>
+        <div class="tab-copy"><h3>{{.Title}}</h3>{{if .Text}}<p>{{md .Text}}</p>{{end}}{{with .Link}}<p>{{template "tlink" .}}</p>{{end}}</div>
+        <div class="chips chips-lg">{{range .Items}}{{template "chip" .}}{{end}}</div>
+      </div>{{end}}
+    </div>
+    {{else}}
+    <div class="bento">
+      {{range $i, $g := .Groups}}<article class="tile glow reveal" style="--span:{{if .Span}}{{.Span}}{{else}}2{{end}};--d:{{$i}}">
+        <h3>{{if .Icon}}<span class="tile-ic">{{iconOr .Icon .Title}}</span>{{end}}{{.Title}}</h3>
+        {{if .Text}}<p>{{md .Text}}</p>{{end}}
+        <div class="chips">{{range .Items}}{{template "chip" .}}{{end}}</div>
+        {{with .Link}}<p class="tile-link">{{template "tlink" .}}</p>{{end}}
+      </article>{{end}}
+    </div>
+    {{end}}
+  </div>
+</section>{{end}}
+
+{{define "section-timeline"}}<section class="sec" id="{{.ID}}">
+  <div class="wrap split">
+    <div class="split-head">{{template "head" .}}</div>
+    <ol class="timeline">
+      {{range .Items}}{{$more := or .Summary .Bullets .Stack .Links}}
+      <li class="tl {{status .Status}} reveal">
+        {{if $more}}<details{{if .Open}} open{{end}}>
+          <summary>{{template "tl-head" .}}<span class="tl-toggle" aria-hidden="true">{{icon "ui:plus"}}</span></summary>
+          <div class="tl-body">
+            {{if .Summary}}<p>{{md .Summary}}</p>{{end}}
+            {{if .Bullets}}<ul class="bullets">{{range .Bullets}}<li>{{md .}}</li>{{end}}</ul>{{end}}
+            {{if .Stack}}<div class="chips">{{range .Stack}}{{template "chip" .}}{{end}}</div>{{end}}
+            {{if .Links}}<p class="modal-links">{{range .Links}}{{template "tlink" .}}{{end}}</p>{{end}}
+          </div>
+        </details>{{else}}<div class="tl-static">{{template "tl-head" .}}</div>{{end}}
+      </li>
+      {{end}}
+    </ol>
+  </div>
+</section>{{end}}
+
+{{define "tl-head"}}<span class="tl-top"><span class="tl-period">{{.Period}}</span>{{template "badge" .Status}}</span>
+  <span class="tl-title">{{.Title}}</span>
+  <span class="tl-org">{{if .OrgURL}}<a href="{{.OrgURL}}" target="_blank" rel="noopener">{{.Org}}</a>{{else}}{{.Org}}{{end}}{{if .Location}}<span class="sep">/</span>{{.Location}}{{end}}</span>{{end}}
+
+{{define "section-education"}}<section class="sec" id="{{.ID}}">
+  <div class="wrap split">
+    <div class="split-head">{{template "head" .}}</div>
+    <ul class="edu">
+      {{range .Items}}<li class="edu-item reveal">
+        <span class="edu-ic">{{if .Icon}}{{iconOr .Icon .Title}}{{else}}{{icon "ui:graduation-cap"}}{{end}}</span>
+        <div>
+          <p class="tl-period">{{.Period}}{{if .Location}}<span class="sep">/</span>{{.Location}}{{end}}</p>
+          <h3>{{.Title}}</h3>
+          {{if .Subtitle}}<p class="edu-sub">{{.Subtitle}}</p>{{end}}
+          {{if .Summary}}<p>{{md .Summary}}</p>{{end}}
+          {{if .Bullets}}<ul class="bullets">{{range .Bullets}}<li>{{md .}}</li>{{end}}</ul>{{end}}
+          {{if .Stack}}<div class="chips">{{range .Stack}}{{template "chip" .}}{{end}}</div>{{end}}
+          {{if .Note}}<p class="edu-note">{{md .Note}}</p>{{end}}
+        </div>
+      </li>{{end}}
+    </ul>
+  </div>
+</section>{{end}}
+
+{{define "section-list"}}<section class="sec" id="{{.ID}}">
+  <div class="wrap split">
+    <div class="split-head">{{template "head" .}}</div>
+    {{if eq .Layout "grid"}}
+    <ul class="certs">
+      {{range $i, $it := .Items}}<li class="cert glow reveal" style="--d:{{$i}}">
+        <span class="cert-ic">{{iconOr .Icon .Org}}</span>
+        <div>
+          <p class="cert-top">{{if .Badge}}<b>{{.Badge}}</b>{{end}}<span>{{.Date}}</span></p>
+          <h3>{{if .URL}}<a class="card-hit" href="{{.URL}}" target="_blank" rel="noopener">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3>
+          {{if .Org}}<p class="cert-org">{{.Org}}</p>{{end}}
+        </div>
+      </li>{{end}}
+    </ul>
+    {{else}}
+    <ul class="rows">
+      {{range .Items}}<li class="row reveal">
+        <span class="row-date">{{.Date}}</span>
+        <span class="row-badge{{if .Highlight}} hi{{end}}">{{if .Badge}}{{if .Highlight}}{{icon "ui:trophy"}}{{end}}{{.Badge}}{{end}}</span>
+        <span class="row-title">{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener">{{.Title}}</a>{{else}}{{.Title}}{{end}}</span>
+        <span class="row-org">{{.Org}}</span>
+      </li>{{end}}
+    </ul>
+    {{end}}
+  </div>
+</section>{{end}}
+
+{{define "section-text"}}<section class="sec" id="{{.ID}}">
+  <div class="wrap split">
+    <div class="split-head">{{template "head" .}}</div>
+    <div class="prose reveal">{{range .Body}}<p>{{md .}}</p>{{end}}</div>
+  </div>
+</section>{{end}}
+
+{{define "section-contact"}}<section class="sec contact" id="{{.ID}}">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-copy">
+        <p class="eyebrow"><span>{{pad .Index}}</span>{{if .Label}}{{.Label}}{{end}}</p>
+        <h2>{{.Title}}</h2>
+        {{if .Intro}}<p class="sec-intro">{{md .Intro}}</p>{{end}}
+        <div class="actions">
+          {{if .Email}}<a class="btn btn-primary" href="mailto:{{.Email}}">{{icon "ui:mail"}}<span>{{.Email}}</span></a>
+          <button type="button" class="btn btn-ghost" data-copy="{{.Email}}">{{icon "ui:copy"}}<span>Copy</span></button>{{end}}
+        </div>
+        {{if .Links}}<p class="contact-links">{{range .Links}}<a class="tlink" href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener me"{{end}}>{{icon .Icon}}{{.Label}}{{icon "ui:arrow-up-right"}}</a>{{end}}</p>{{end}}
+      </div>
+      {{if .Facts}}<ul class="facts">{{range .Facts}}<li>{{if .Icon}}<span class="fact-ic">{{icon .Icon}}</span>{{end}}<span class="fact-k">{{.Label}}</span><span class="fact-v">{{md .Value}}</span></li>{{end}}</ul>{{end}}
+    </div>
+  </div>
+</section>{{end}}

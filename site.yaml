@@ -1,0 +1,440 @@
+# Everything on the site comes from this file.
+#   go run . serve    preview on http://localhost:8080, reloads when you save
+#   go run . build    write the finished site to ./dist
+#
+# Text fields accept **bold**, *italic*, `code` and [label](https://link).
+# Icons are named after files in ./icons (custom/, brand/, ui/). A missing
+# icon never breaks the build; `go run . icons` downloads what it can.
+
+site:
+  title: Mohamed Rafraf · Infrastructure Software Engineer
+  description: >-
+    Mohamed Rafraf, infrastructure software engineer in Tunis. Kubernetes platforms in Go:
+    operators, KubeVirt virtual machines, OVN networking, bare metal and air-gapped environments.
+  author: Mohamed Rafraf
+  job_title: Infrastructure Software Engineer
+  language: en
+  url: ""          # the public address. GitHub Pages fills it in; set it here when hosting elsewhere
+  image: og.png    # link preview image in ./static, made from `go run . card`
+
+theme:
+  mode: dark       # dark, light or auto (follows the visitor's system)
+  accent:          # Kubernetes blue; text in this colour is adjusted to stay readable
+    dark: "#326CE5"
+    light: "#326CE5"
+  tint: 14         # 0-30: how much of the accent colours backgrounds and borders
+  radius: 16       # corner radius of cards, px
+  width: 1180      # content width, px
+  background: packets   # packets, grid or none
+
+# Icon for a technology name. Any chip written as plain text ("Kubernetes")
+# picks its icon up from here, everywhere on the site.
+tech:
+  Go: go
+  Python: python
+  C: c
+  Bash: gnubash
+  JavaScript: javascript
+  SQL: ui:database
+  Kubernetes: kubernetes
+  Kubebuilder: ui:hammer
+  controller-runtime: ui:workflow
+  client-go: go
+  Cluster API: ui:boxes
+  Helm: helm
+  Crossplane: crossplane
+  Argo CD: argo
+  KubeVirt: kubevirt
+  VMware vSphere: ui:monitor
+  Forklift: ui:route
+  OpenStack: openstack
+  KVM: ui:cpu
+  Kube-OVN: ui:waypoints
+  OVN: ui:network
+  eBPF: ui:binary
+  XDP: ui:zap
+  Cilium: cilium
+  Tinkerbell: ui:server
+  Air-gapped installs: ui:cloud-off
+  KubeOne: ui:ship
+  Ceph: ceph
+  Linux: linux
+  Terraform: terraform
+  GitOps: git
+  Prometheus: prometheus
+  Grafana: grafana
+  Azure: microsoftazure
+  GCP: googlecloud
+  AWS: amazonwebservices
+  Kubernetes security: ui:shield-check
+  Falco: falco
+  Tracee: ui:activity
+  Trivy: trivy
+  Digital forensics: ui:search
+  Incident response: ui:shield
+  Docker: docker
+  Kafka: apachekafka
+  Pulumi: pulumi
+  GitLab CI/CD: gitlab
+  Wireshark: wireshark
+  gRPC: ui:cable
+  WebSockets: ui:cable
+  OAuth2: ui:lock
+  English: ui:languages
+  French: ui:languages
+  Arabic: ui:languages
+
+header:
+  mark: MR
+  brand: Mohamed Rafraf
+  cta:
+    label: Get in touch
+    url: "#contact"
+
+hero:
+  status: Working fully remote since 2024
+  location: Tunis, Tunisia
+  timezone: Africa/Tunis       # shows your local time
+  name: [Mohamed, Rafraf]      # one entry per line
+  role: Infrastructure Software Engineer
+  text: >-
+    I build Kubernetes platforms in Go: operators and controllers, virtual machines on
+    Kubernetes with KubeVirt, OVN networking, bare metal and air-gapped environments.
+  buttons:
+    - {label: View work, url: "#work", icon: ui:arrow-down, style: primary}
+    - {label: Download CV, url: cv.pdf, icon: ui:download, download: true}
+  socials:
+    - {label: GitHub, url: "https://github.com/mohamed-rafraf", icon: github}
+    - {label: LinkedIn, url: "https://www.linkedin.com/in/mohamed-rafraf", icon: linkedin}
+    - {label: Blog, url: "https://4n6nk8s.github.io", icon: ui:rss}
+  stack: [Go, Kubernetes, KubeVirt, Kube-OVN, OpenStack, Tinkerbell, Helm, Linux]
+  # photo: me.jpg              # put the file in ./static to show a photo in place of the terminal
+  terminal:
+    title: mohamed@tunis ~
+    steps:
+      - cmd: kubectl get engineer mohamed
+        out: |
+          NAME      ROLE                      REMOTE   STATUS
+          mohamed   Infrastructure Engineer   True     Running
+      - cmd: kubectl describe engineer mohamed | grep -A4 Focus
+        out: |
+          Focus:
+            - Virtual machines on Kubernetes (KubeVirt)
+            - OVN networking: VPCs and subnets
+            - Bare metal and air-gapped installs
+            - Operators and controllers in Go
+      - cmd: kubectl get projects
+        out: |
+          NAME            ROLE         SINCE
+          packtrix        maintainer   2026
+          kubeflag        maintainer   2025
+          kubectl-foren   creator      2025
+
+# The page is this list, top to bottom. Reorder, remove or add blocks freely.
+# Types: stats, cards, repos, skills, timeline, education, list, text, contact.
+sections:
+  - type: stats
+    id: numbers
+    nav: "-"                   # "-" keeps a section out of the menu
+    title: In numbers
+    items:
+      - {value: "4", suffix: "+", label: Years building Kubernetes platforms, icon: ui:calendar}
+      - {value: "3", label: Open-source projects created, icon: ui:git-branch}
+      - {value: "6", label: Certifications, icon: ui:award}
+      - {value: "4", label: First prizes in security competitions, icon: ui:trophy}
+
+  - type: cards
+    id: work
+    nav: Work
+    icon: ui:layers
+    label: Selected work
+    title: What I have built
+    intro: Platform work at Kubermatic, and earlier projects that led there. Open a card for the details.
+    items:
+      - tag: Virtualization · Kubermatic
+        title: Kubermatic Virtualization
+        summary: A VMware replacement for private clouds that runs VMs next to containers on Kubernetes.
+        flow: ["text:VM", kubevirt, kubernetes]   # "text:VM" draws letters where a logo would be unreadable
+        period: 2024 – present
+        org: Kubermatic GmbH
+        body:
+          - I lead the build of Kubermatic Virtualization, a VMware replacement for private clouds that runs virtual machines and containers on Kubernetes.
+          - I developed its OVN-based networking (VPCs and subnets) and the integration for migrating VMs from VMware vSphere.
+        stack: [Go, Kubernetes, KubeVirt, Kube-OVN, VMware vSphere]
+
+      - tag: Bare metal · Open source
+        title: Bare metal and OpenStack providers
+        summary: A Tinkerbell-based bare-metal provider for the open-source Kubermatic Kubernetes Platform.
+        flow: [ui:server, ui:boxes, kubernetes]
+        period: 2024 – present
+        org: Kubermatic GmbH
+        body:
+          - I built the bare-metal provider on Tinkerbell for the open-source Kubermatic Kubernetes Platform and worked extensively on its OpenStack provider.
+        stack: [Go, Kubernetes, Tinkerbell, OpenStack, KubeOne]
+        links:
+          - {label: kubermatic/kubermatic, url: "https://github.com/kubermatic/kubermatic"}
+
+      - tag: Air gap · Kubermatic
+        title: Air-gapped installations
+        summary: Kubermatic's platforms installable in offline environments.
+        flow: [ui:package, ui:cloud-off, kubernetes]
+        period: 2024 – present
+        org: Kubermatic GmbH
+        body:
+          - I made Kubermatic's platforms installable in air-gapped and offline environments by mirroring images, Helm charts and binaries.
+          - The same problem led to [packtrix](https://github.com/packtrix/packtrix), my open-source tool for offline APT and RPM repositories.
+        stack: [Go, Kubernetes, Helm, Linux]
+
+      - tag: Networking · eBPF
+        title: eBPF flow log exporter
+        summary: Real-time export of TCP/IP statistics from the kernel over gRPC.
+        flow: [linux, ui:binary, ui:database]
+        period: Jun – Aug 2023
+        org: Vneuron
+        body:
+          - I wrote a high-performance eBPF flow log exporter that exports TCP/IP statistics in real time using gRPC.
+          - I designed a collector server that captures the flow log data and stores it in a database for later analysis, and built a security auditing example on top of the packet processing.
+        stack: [eBPF, XDP, C, Go, Linux, Cilium]
+
+      - tag: Platform · Graduation work
+        title: Kubernetes PaaS
+        summary: Deployment services like Heroku and Vercel, built from controllers and operators.
+        flow: [git, docker, kubernetes]
+        period: Feb – May 2023
+        org: National Institute of Applied Science and Technology
+        body:
+          - A platform that provides deployment services like Heroku and Vercel for front-end and back-end technologies.
+        bullets:
+          - A Kubernetes controller that creates an isolated environment to clone repositories, build the container image and push it.
+          - An operator that deploys applications, exposes them with ingress and adds TLS rules for certificates.
+          - A log streamer controller that streams pod logs from the cluster to Kafka, then to the backend and the front-end.
+        stack: [Go, Kubernetes, Docker, Kafka]
+        links:
+          - {label: Read the write-up, url: "https://4n6nk8s.github.io/2023/06/03/Kubernetes/post/"}
+
+      - tag: Security · Authentication
+        title: SSO for Kubernetes clusters
+        summary: Central authentication and authorization for clusters, using OAuth2.
+        flow: [ui:lock, go, kubernetes]
+        period: Mar – Apr 2023
+        org: National Institute of Applied Science and Technology
+        bullets:
+          - A centralized authentication server that creates and manages users and groups in clusters, with OAuth2 for single sign-on.
+          - A custom Kubernetes controller that manages the authentication and authorization process.
+          - A CLI that talks to the central server and lets users authenticate to clusters.
+        stack: [Go, Kubernetes, OAuth2, WebSockets]
+        links:
+          - {label: Read the write-up, url: "https://4n6nk8s.github.io/2023/04/28/Kubernetes/k8s-auth/"}
+
+  - type: repos
+    id: open-source
+    nav: Open source
+    icon: github
+    label: Open source
+    title: Projects I maintain
+    github_stars: true         # reads live star counts from GitHub in the visitor's browser
+    hide_stars_below: 20       # ...and shows them only from this count up
+    more: {label: All repositories on GitHub, url: "https://github.com/mohamed-rafraf"}
+    items:
+      - repo: packtrix/packtrix
+        title: packtrix
+        status: active
+        role: Creator and maintainer
+        period: since 2026
+        summary: Declarative tool that builds offline APT and RPM repositories for air-gapped Linux fleets.
+        stack: [Go, Linux, Air-gapped installs]
+      - repo: kubeflag/kubeflag
+        title: kubeflag
+        status: active
+        role: Creator and maintainer
+        period: since 2025
+        summary: Kubernetes-native orchestration platform that provisions and manages Capture The Flag challenge environments.
+        stack: [Go, Kubernetes]
+      - repo: mohamed-rafraf/kubectl-foren
+        title: kubectl-foren
+        role: Creator
+        period: "2025"
+        summary: kubectl plugin for forensic investigation that simplifies and automates data collection in containerized environments.
+        stack: [Go, Kubernetes, Digital forensics]
+
+  - type: skills
+    id: skills
+    nav: Skills
+    icon: ui:wrench
+    label: Toolbox
+    title: Skills
+    layout: grid               # grid shows every group at once; tabs shows one at a time
+    groups:
+      - title: Kubernetes
+        icon: kubernetes
+        span: 3                # width in sixths of the row
+        text: Operators and controllers, from the API types to the reconcile loop.
+        items: [Kubebuilder, controller-runtime, client-go, Cluster API, Helm, Crossplane, Argo CD]
+      - title: Virtualization
+        icon: kubevirt
+        span: 3
+        text: Virtual machines on Kubernetes, and moving them there from VMware.
+        items: [KubeVirt, VMware vSphere, Forklift, OpenStack, KVM]
+      - title: Networking
+        icon: ui:network
+        span: 2
+        items: [Kube-OVN, OVN, eBPF, XDP, Cilium]
+      - title: Infrastructure
+        icon: ui:server
+        span: 4
+        items: [Tinkerbell, Air-gapped installs, KubeOne, Ceph, Linux, Terraform, GitOps, Prometheus]
+      - title: Programming
+        icon: ui:code
+        span: 2
+        items: [Go, Python, C, Bash, JavaScript, SQL]
+      - title: Security
+        icon: ui:shield-check
+        span: 2
+        items: [Kubernetes security, Falco, Tracee, Trivy, Digital forensics, Incident response]
+      - title: Cloud and languages
+        icon: ui:cloud
+        span: 2
+        items: [Azure, GCP, AWS, English, French, Arabic]
+
+  - type: timeline
+    id: experience
+    nav: Experience
+    icon: ui:briefcase
+    label: Career
+    title: Experience
+    items:
+      - period: Feb 2024 – Present
+        title: Infrastructure Software Engineer
+        org: Kubermatic GmbH
+        org_url: "https://www.kubermatic.com"
+        location: Hamburg, Germany (remote)
+        status: running
+        open: true
+        bullets:
+          - Leading the build of Kubermatic Virtualization, a VMware replacement for private clouds that runs VMs and containers on Kubernetes.
+          - Developed its OVN-based networking (VPCs and subnets) and the integration for migrating VMs from VMware vSphere.
+          - Built the bare-metal provider on Tinkerbell for the open-source Kubermatic Kubernetes Platform and worked extensively on its OpenStack provider.
+          - Made Kubermatic's platforms installable in air-gapped and offline environments by mirroring images, Helm charts and binaries.
+          - Managed releases for several Kubermatic products, taking each from code freeze through QA to the final release.
+        stack: [Go, Kubernetes, KubeVirt, Kube-OVN, Tinkerbell, OpenStack, Helm, KubeOne]
+
+      - period: Sep 2023 – Jan 2024
+        title: DevOps & Kubernetes Engineer
+        org: PCP Consulting
+        location: Toulouse, France
+        status: completed
+        bullets:
+          - Conceptualized a Kubernetes platform, enabling users to provision and manage clusters through a user-friendly UI.
+          - Collaborated with the team to develop cloud services based on Kubernetes.
+          - Ran cloud-native and Kubernetes workshops for PCP Consulting's DevOps team.
+        stack: [Azure, AWS, GCP, Go, Linux, Kubernetes, Crossplane, Kubebuilder, client-go, Cluster API, Pulumi]
+
+      - period: Jun 2023 – Aug 2023
+        title: DevOps & Kubernetes Engineer Intern
+        org: Vneuron
+        location: Remote
+        status: completed
+        bullets:
+          - Crafted a high-performance eBPF flow log data exporter for real-time export of TCP/IP statistics using gRPC.
+          - Designed a collector server to capture the flow log data and store it in a database for subsequent analysis.
+          - Demonstrated packet processing capabilities through the creation of a security auditing example.
+        stack: [eBPF, XDP, C, Go, Linux, Kubernetes, Cilium]
+
+      - period: Apr 2023 – Jun 2023
+        title: DevOps Intern
+        org: BH Assurance
+        location: Tunis, Tunisia
+        status: completed
+        bullets:
+          - Established CI/CD pipelines for a cross-platform mobile application, streamlining development and deployment.
+          - Implemented a GitOps-driven CI/CD process for a 3-tier web application, ensuring code consistency and deployment reliability.
+          - Deployed the web application to the cloud using Kubernetes, integrated Prometheus for monitoring, and configured alerts.
+        stack: [Azure, Linux, Kubernetes, Argo CD, GitLab CI/CD, Prometheus, Grafana]
+
+      - period: Jul 2022 – Aug 2023
+        title: Technical team member
+        org: Securinets
+        location: Tunis, Tunisia
+        status: completed
+        bullets:
+          - Led a Digital Forensics and Incident Response workshop.
+          - Set up and managed the infrastructure for Capture The Flag and hacking competitions.
+          - Oversaw the infrastructure of the CTF Securinets, which achieved a weight of 95.
+          - Authored digital forensics, steganography and misc challenges for international and regional cyber security competitions.
+        stack: [Azure, Kubernetes, Python, Linux, Wireshark]
+
+      - period: Jun 2022 – Jan 2023
+        title: DevOps & Kubernetes Engineering Intern
+        org: Just K8s
+        location: Tunis, Tunisia
+        status: completed
+        bullets:
+          - Provisioned and maintained Kubernetes clusters, including ingress controllers, monitoring, storage and GitOps solutions.
+          - Contributed to the creation of a managed Kubernetes service designed for multi-cloud, focused on production-grade infrastructure.
+          - Assisted in developing Kubernetes CRDs, controllers and operators using client-go and Kubebuilder.
+        stack: [Cluster API, Kubernetes, Go, Linux, client-go, Kubebuilder, Azure, GCP]
+
+  - type: education
+    id: education
+    nav: Education
+    icon: ui:graduation-cap
+    label: Studies
+    title: Education
+    items:
+      - period: Sep 2019 – Jun 2024
+        location: Tunis, Tunisia
+        title: National Institute of Applied Science and Technology
+        subtitle: Networks Engineering
+        summary: Specialized in cloud computing and cyber security.
+        note: >-
+          Courses: Operating Systems, Computer Architecture and Assembly, Language Theory, Network Fundamentals,
+          Algorithms and Data Structures, System Administration, Firewalls and Network Security, Cloud, Machine Learning.
+
+  - type: list
+    id: certifications
+    nav: "-"
+    label: Credentials
+    title: Certifications
+    layout: grid               # grid draws cards; leave it out for plain rows
+    items:
+      - {badge: CKS, title: Certified Kubernetes Security Specialist, org: Linux Foundation, date: Aug 2023, icon: linuxfoundation}
+      - {badge: AZ-400, title: Azure DevOps Engineer Expert, org: Microsoft, date: Feb 2023, icon: microsoftazure}
+      - {badge: PCA, title: Google Cloud Certified Professional Cloud Architect, org: Google Cloud, date: Jan 2023, icon: googlecloud}
+      - {badge: CKA, title: Certified Kubernetes Administrator, org: Linux Foundation, date: Sep 2022, icon: linuxfoundation}
+      - {badge: AZ-104, title: Microsoft Azure Administrator, org: Microsoft, date: Feb 2022, icon: microsoftazure}
+      - {badge: HCIA, title: Huawei HCIA Security, org: Huawei, date: Dec 2021, icon: huawei}
+
+  - type: list
+    id: achievements
+    nav: "-"
+    label: Competitions
+    title: Achievements
+    items:
+      - {date: Sep 2023, badge: 2nd Prize, title: "CSAW'23 Qualification CyberSecurity Competition, MENA Region", org: NYU Abu Dhabi}
+      - {date: Nov 2022, badge: 1st Prize, highlight: true, title: "HCIA Security Certified Student, academic year 2021/2022", org: Huawei}
+      - {date: Nov 2022, badge: 2nd Prize, title: "CSAW'22 Final Round CTF Competition", org: NYU Abu Dhabi}
+      - {date: Sep 2022, badge: 1st Prize, highlight: true, title: "CSAW'22 Qualification CyberSecurity Competition, MENA Region", org: CSAW'22 CTF}
+      - {date: Aug 2022, badge: 1st Prize, highlight: true, title: "Arab Security Wargames 2022 CTF Competition (700+ teams)", org: Arab Wargames}
+      - {date: Jan 2022, badge: 1st Prize, highlight: true, title: "Huawei National ICT Competition, HCIA Network Security, Tunisia", org: Huawei ICT}
+      - {date: Jan 2022, badge: Top 10, title: "Huawei National ICT Competition, Network Track", org: Huawei ICT}
+
+  - type: contact
+    id: contact
+    nav: Contact
+    icon: ui:mail
+    label: Contact
+    title: Have a platform to build?
+    intro: I work fully remote from Tunis and overlap with European working hours. Email is the fastest way to reach me.
+    email: mohamedrafraf99@gmail.com
+    links:
+      - {label: GitHub, url: "https://github.com/mohamed-rafraf", icon: github}
+      - {label: LinkedIn, url: "https://www.linkedin.com/in/mohamed-rafraf", icon: linkedin}
+      - {label: Blog, url: "https://4n6nk8s.github.io", icon: ui:rss}
+    facts:
+      - {label: Based in, value: "Tunis, Tunisia", icon: ui:map-pin}
+      - {label: Time zone, value: UTC+1, icon: ui:clock}
+      - {label: Languages, value: "English, French, Arabic", icon: ui:languages}
+      - {label: Works with, value: "Go, Kubernetes", icon: ui:code}
+
+footer:
+  note: Rendered from one YAML file by a small Go program.

@@ -1,0 +1,49 @@
+{{/* The link preview image, 1200 × 630. `go run . card` writes it to
+     dist/card.html; a screenshot of that page is static/og.png. */}}
+{{define "card"}}<!doctype html>
+<html lang="{{.Site.Language}}" data-theme="{{if eq .Theme.Mode "light"}}light{{else}}dark{{end}}"{{if .Theme.Tint}} data-tinted{{end}}>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Link preview: {{.Site.Title}}</title>
+<style>{{.Vars}}</style>
+<link rel="stylesheet" href="assets/styles.css?v={{.Version}}">
+<style>
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+.og { position: relative; isolation: isolate; height: 630px; padding: 56px 64px; display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 48px; align-items: center; background: var(--bg); }
+.og::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 1px 1px, var(--rule-2) 1.2px, transparent 1.8px) 0 0 / 34px 34px; -webkit-mask-image: radial-gradient(90% 100% at 78% 30%, #000 10%, transparent 78%); mask-image: radial-gradient(90% 100% at 78% 30%, #000 10%, transparent 78%); }
+.og::after { content: ""; position: absolute; z-index: -1; right: -160px; top: -260px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent); }
+.og-copy { height: 100%; display: flex; flex-direction: column; }
+.og-top { display: flex; align-items: center; gap: 14px; font: 500 15px/1 var(--mono); }
+.og .mark { min-width: 42px; height: 42px; border-radius: 12px; font-size: 16px; }
+.og .pill { padding: 10px 15px 10px 12px; }
+.og .name { margin-top: auto; font-size: 112px; }
+.og .role { margin-top: 26px; font-size: 31px; }
+.og .strip { margin-top: auto; }
+.og .strip li { width: 48px; height: 48px; }
+.og .strip .ic { width: 22px; height: 22px; }
+.og .term-body { font-size: 14.6px; padding: 20px 22px 24px; overflow: hidden; }
+.og .caret, .og .dot, .og .t-cur { animation: none; }
+</style>
+</head>
+<body>
+<main class="og">
+  <div class="og-copy">
+    <p class="og-top">
+      {{if .Header.Mark}}<span class="mark">{{.Header.Mark}}</span>{{end}}
+      {{if .Hero.Status}}<span class="pill"><i class="dot"></i>{{.Hero.Status}}</span>{{end}}
+    </p>
+    <h1 class="name">{{$n := len .Hero.Name}}{{range $i, $l := .Hero.Name}}<span>{{$l}}{{if isLast $i $n}}<b class="caret">_</b>{{end}}</span>{{end}}</h1>
+    {{if .Hero.Role}}<p class="role"><span class="prompt">&gt;</span>{{.Hero.Role}}</p>{{end}}
+    {{if .Hero.Stack}}<ul class="strip">{{range .Hero.Stack}}<li>{{iconOr (chipIcon .) .Name}}</li>{{end}}</ul>{{end}}
+  </div>
+  {{with .Hero.Terminal}}<div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>{{.Title}}</span></div>
+    <div class="term-body">
+      {{range .Steps}}<div class="t-step"><div class="t-line t-cmd"><span class="t-ps">$</span> {{.Cmd}}</div>{{range lines .Out}}<div class="t-line t-out">{{termOut .}}</div>{{end}}</div>{{end}}
+    </div>
+  </div>{{end}}
+</main>
+{{sprite}}
+</body>
+</html>{{end}}

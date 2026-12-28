@@ -1,0 +1,117 @@
+{{define "page"}}<!doctype html>
+<html lang="{{.Site.Language}}" data-mode="{{.Theme.Mode}}" data-bg="{{.Theme.Background}}"{{if .Theme.Tint}} data-tinted{{end}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Site.Title}}</title>
+<meta name="description" content="{{.Site.Description}}">
+<meta name="author" content="{{.Site.Author}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{.Site.Title}}">
+<meta property="og:description" content="{{.Site.Description}}">
+{{if .Site.URL}}<meta property="og:url" content="{{.Site.URL}}">
+<link rel="canonical" href="{{.Site.URL}}">{{end}}
+{{if .ImageURL}}<meta property="og:image" content="{{.ImageURL}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{.ImageURL}}">{{end}}
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{.Vars}}</style>
+<link rel="stylesheet" href="assets/styles.css?v={{.Version}}">
+<script>(function(){var d=document.documentElement,m=d.dataset.mode,s=null;try{s=localStorage.getItem("theme")}catch(e){}d.dataset.theme=s||(m==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m);d.classList.add("js")})()</script>
+<script defer src="assets/site.js?v={{.Version}}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="{{.Header.Brand}}, back to top">
+      {{if .Header.Mark}}<span class="mark">{{.Header.Mark}}</span>{{end}}<span class="brand-text">{{.Header.Brand}}</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      {{range .Nav}}<a href="#{{.ID}}">{{.NavTitle}}</a>{{end}}
+    </nav>
+    <div class="tools">
+      <button class="search-btn" type="button" data-palette-open aria-label="Open the command palette">{{icon "ui:search"}}<span>Search</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between dark and light">{{icon "ui:sun" "sun"}}{{icon "ui:moon" "moon"}}</button>
+      {{with .Header.CTA}}<a class="btn btn-primary btn-sm cta" href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}><span>{{.Label}}</span>{{icon "ui:arrow-up-right"}}</a>{{end}}
+      <button class="icon-btn menu-btn" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav">{{icon "ui:menu" "open"}}{{icon "ui:x" "close"}}</button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas class="hero-bg" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="hero-meta">
+        {{if .Hero.Status}}<span class="pill"><i class="dot"></i>{{.Hero.Status}}</span>{{end}}
+        {{if .Hero.Location}}<span class="where">{{icon "ui:map-pin"}}{{.Hero.Location}}</span>{{end}}
+        {{if .Hero.Timezone}}<span class="where">{{icon "ui:clock"}}<time data-tz="{{.Hero.Timezone}}">--:--</time></span>{{end}}
+      </p>
+      <h1 class="name">{{$n := len .Hero.Name}}{{range $i, $l := .Hero.Name}}<span>{{$l}}{{if isLast $i $n}}<b class="caret" aria-hidden="true">_</b>{{end}}</span>{{end}}</h1>
+      {{if .Hero.Role}}<p class="role"><span class="prompt" aria-hidden="true">&gt;</span>{{.Hero.Role}}</p>{{end}}
+      {{if .Hero.Text}}<p class="lede">{{md .Hero.Text}}</p>{{end}}
+      <div class="actions">
+        {{range .Hero.Buttons}}{{template "btn" .}}{{end}}
+        {{if .Hero.Socials}}<span class="socials">{{range .Hero.Socials}}<a class="icon-btn tip" href="{{.URL}}" data-tip="{{.Label}}" aria-label="{{.Label}}"{{if external .URL}} target="_blank" rel="noopener me"{{end}}>{{iconOr .Icon .Label}}</a>{{end}}</span>{{end}}
+      </div>
+      {{if .Hero.Stack}}<ul class="strip" aria-label="Main technologies">{{range .Hero.Stack}}<li class="tip" data-tip="{{.Name}}">{{iconOr (chipIcon .) .Name}}<span class="sr">{{.Name}}</span></li>{{end}}</ul>{{end}}
+    </div>
+    <div class="hero-side">
+      {{if .Hero.Photo}}<img class="photo" src="{{.Hero.Photo}}" alt="{{.Site.Author}}" width="520" height="620">
+      {{else}}{{with .Hero.Terminal}}<div class="term" data-term>
+        <div class="term-bar"><i></i><i></i><i></i><span>{{.Title}}</span><button type="button" class="term-replay tip" data-tip="Replay" data-term-replay aria-label="Replay the terminal">{{icon "ui:rotate-ccw"}}</button></div>
+        <div class="term-body">
+          {{range .Steps}}<div class="t-step"><div class="t-line t-cmd"><span class="t-ps">$</span> <span class="t-typed">{{.Cmd}}</span></div>{{range lines .Out}}<div class="t-line t-out">{{termOut .}}</div>{{end}}</div>{{end}}<div class="t-line t-cmd t-idle"><span class="t-ps">$</span> <span class="t-cur"></span></div>
+        </div>
+      </div>{{end}}{{end}}
+    </div>
+  </div>
+</section>
+
+{{range .Sections}}{{section .}}
+{{end}}
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>&copy; {{.Year}} {{.Site.Author}}{{if .Footer.Text}} <span class="sep">/</span> {{md .Footer.Text}}{{end}}</p>
+    {{if .Footer.Note}}<p class="foot-note">{{md .Footer.Note}}</p>{{end}}
+    <p class="foot-links">{{range .Footer.Links}}<a href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{.Label}}</a>{{end}}<a href="#top">Back to top {{icon "ui:arrow-up"}}</a></p>
+  </div>
+</footer>
+
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <div class="pal-in">{{icon "ui:search"}}<input type="text" placeholder="Jump to a section, open a link…" aria-label="Search" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="pal-list" role="listbox"></ul>
+  <p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span></p>
+</dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="palette-data">{{.Palette}}</script>
+<script type="application/ld+json">{{.JSONLD}}</script>
+{{need "ui:check" "ui:copy" "ui:external-link" "ui:corner-down-left"}}{{sprite}}
+{{if .Dev}}<script>(function(){var es=new EventSource("/__reload");es.onmessage=function(e){if(e.data==="reload"){location.reload()}else{var t=document.querySelector(".toast");t.textContent=e.data.replace(/^error:/,"Build failed: ");t.classList.add("show","bad")}}})()</script>{{end}}
+</body>
+</html>{{end}}
+
+{{define "btn"}}<a class="btn{{if eq .Style "primary"}} btn-primary{{else}} btn-ghost{{end}}" href="{{.URL}}"{{if .Download}} download{{end}}{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{icon .Icon}}<span>{{.Label}}</span></a>{{end}}
+
+{{define "tlink"}}<a class="tlink" href="{{.URL}}"{{if .Download}} download{{end}}{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{.Label}}{{icon "ui:arrow-up-right"}}</a>{{end}}
+
+{{define "chip"}}{{$i := chipIcon .}}{{if .URL}}<a class="chip" href="{{.URL}}" target="_blank" rel="noopener">{{icon $i}}{{.Name}}</a>{{else}}<span class="chip">{{icon $i}}{{.Name}}</span>{{end}}{{end}}
+
+{{define "head"}}<header class="sec-head reveal">
+  <p class="eyebrow"><span>{{pad .Index}}</span>{{if .Label}}{{.Label}}{{end}}</p>
+  <h2>{{.Title}}</h2>
+  {{if .Intro}}<p class="sec-intro">{{md .Intro}}</p>{{end}}
+  {{with .More}}<p class="sec-more">{{template "tlink" .}}</p>{{end}}
+</header>{{end}}
+
+{{define "badge"}}{{if .}}<span class="badge {{status .}}"><i></i>{{.}}</span>{{end}}{{end}}
